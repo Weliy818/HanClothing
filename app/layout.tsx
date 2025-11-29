@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import "./globals.css";
 
@@ -7,11 +7,12 @@ export const metadata: Metadata = {
   description: "探索汉服的历史、种类和文化意义，感受中国传统服饰之美",
   keywords: ["汉服", "中国文化", "传统服饰", "华夏霓裳", "汉服历史"],
   authors: [{ name: "华夏霓裳团队" }],
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-    maximumScale: 1,
-  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
 };
 
 export default function RootLayout({
