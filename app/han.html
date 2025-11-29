@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>华夏霓裳 - 中国汉服文化</title>
+  <!-- 引入Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 配置Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#8C4329', // 中国传统赭石色
+            secondary: '#D9B38C', // 米色
+            accent: '#B85C38', // 陶土色
+            light: '#F2E9DC', // 浅米色
+            dark: '#3A2E2F', // 深褐色
+          },
+          fontFamily: {
+            sans: ['Noto Sans SC', 'sans-serif'],
+            serif: ['Noto Serif SC', 'serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <!-- 自定义样式 -->
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+      .bg-blur {
+        backdrop-filter: blur(8px);
+      }
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+      .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    }
+  </style>
+  
+  <style>
+    /* 基础动画定义 */
+    .fade-in {
+      animation: fadeIn 0.8s ease-in forwards;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .slide-in {
+      animation: slideIn 0.8s ease-out forwards;
+    }
+    
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    .scale-in {
+      animation: scaleIn 0.8s ease-out forwards;
+    }
+    
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    
+    /* 平滑滚动 */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* 加载字体 */
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap');
+    
+    /* 图片悬停效果 */
+    .img-hover {
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+    
+    .img-hover:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* 导航栏滚动效果 */
+    .nav-scrolled {
+      background-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* 固定边框图片样式 */
+    .border-frame {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none; /* 让鼠标事件穿透图片 */
+      opacity: 0.8; /* 可根据需要调整透明度 */
+    }
+    
+    .content-wrapper {
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+
+<body class="font-sans bg-light text-dark antialiased">
+  <!-- 固定边框图片 -->
+  <img src="img/oder.png" alt="边框装饰" class="border-frame">
+  
+  <!-- 内容容器 -->
+  <div class="content-wrapper">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-transparent">
+      <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+        <a href="#" class="text-2xl font-serif font-bold text-primary">华夏霓裳</a>
+        
+        <!-- 桌面导航 -->
+        <ul class="hidden md:flex space-x-8">
+          <li><a href="#home" class="hover:text-primary transition-colors">首页</a></li>
+          <li><a href="#history" class="hover:text-primary transition-colors">历史发展</a></li>
+          <li><a href="#types" class="hover:text-primary transition-colors">汉服种类</a></li>
+          <li><a href="#gallery" class="hover:text-primary transition-colors">汉服图鉴</a></li>
+          <li><a href="#culture" class="hover:text-primary transition-colors">文化意义</a></li>
+        </ul>
+        
+        <!-- 移动端菜单按钮 -->
+        <button id="menu-btn" class="md:hidden text-dark focus:outline-none">
+          <i class="fa fa-bars text-xl"></i>
+        </button>
+      </nav>
+      
+      <!-- 移动端导航菜单 -->
+      <div id="mobile-menu" class="hidden md:hidden bg-white absolute w-full shadow-lg">
+        <ul class="container mx-auto px-4 py-2 space-y-3">
+          <li><a href="#home" class="block py-2 hover:text-primary transition-colors">首页</a></li>
+          <li><a href="#history" class="block py-2 hover:text-primary transition-colors">历史发展</a></li>
+          <li><a href="#types" class="block py-2 hover:text-primary transition-colors">汉服种类</a></li>
+          <li><a href="#gallery" class="block py-2 hover:text-primary transition-colors">汉服图鉴</a></li>
+          <li><a href="#culture" class="block py-2 hover:text-primary transition-colors">文化意义</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 英雄区 -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img src="img/side.png" alt="汉服背景" class="w-full h-full object-cover object-center opacity-60">
+        <div class="absolute inset-0 bg-gradient-to-b from-primary/30 to-dark/50"></div>
+      </div>
+      
+      <div class="container mx-auto px-4 z-10 text-center">
+        <h1 class="text-[clamp(2.5rem,8vw,5rem)] font-serif font-bold text-white text-shadow mb-6 fade-in">
+          华夏霓裳<br>汉服之美
+        </h1>
+        <p class="text-[clamp(1rem,3vw,1.5rem)] text-white text-shadow max-w-2xl mx-auto mb-10 fade-in" style="animation-delay: 0.3s">
+          承载千年文化，展现东方神韵
+        </p>
+        <a href="#history" class="inline-block bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-full transition-all duration-300 hover:shadow-lg fade-in" style="animation-delay: 0.6s">
+          探索汉服文化 <i class="fa fa-arrow-right ml-2"></i>
+        </a>
+      </div>
+      
+      <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <a href="#history" class="text-white opacity-80 hover:opacity-100 transition-opacity">
+          <i class="fa fa-angle-down text-3xl"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- 历史发展部分 -->
+    <section id="history" class="py-20 bg-white/50">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+          <h2 class="text-[clamp(1.8rem,4vw,3rem)] font-serif font-bold text-primary mb-4">汉服的历史发展</h2>
+          <div class="w-20 h-1 bg-secondary mx-auto"></div>
+          <p class="mt-6 max-w-2xl mx-auto text-lg text-gray-600">汉服历经数千年演变，见证了中华文明的发展历程</p>
+        </div>
+        
+        <!-- 时间轴 -->
+        <div class="relative">
+          <!-- 中心线 -->
+          <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-secondary"></div>
+          
+          <!-- 时间节点 -->
+          <div class="space-y-24">
+            <!-- 起源 -->
+            <div class="flex flex-col md:flex-row items-center">
+              <div class="md:w-1/2 md:pr-12 mb-8 md:mb-0 md:text-right slide-in">
+                <h3 class="text-2xl font-serif font-bold text-primary mb-3">起源与雏形</h3>
+                <h4 class="text-lg text-accent mb-2">上古时期 - 商周</h4>
+                <p class="text-gray-600">汉服最早可追溯到黄帝时期，至商周时期逐渐形成基本形制。这一时期的服饰以上衣下裳为基本特征，衣裳相连的深衣制也开始出现。</p>
+              </div>
+              <div class="md:w-1/2 md:pl-12 scale-in">
+                <div class="bg-light p-4 rounded-lg shadow-lg">
+                  <img src="img/shangzhou.png" alt="商周服饰" class="w-full h-64 object-cover rounded">
+                </div>
+              </div>
+            </div>
+            
+            <!-- 发展 -->
+            <div class="flex flex-col md:flex-row items-center">
+              <div class="md:w-1/2 md:pr-12 mb-8 md:mb-0 order-2 md:order-1 scale-in">
+                <div class="bg-light p-4 rounded-lg shadow-lg">
+                  <img src="img/weiji.JPG" alt="秦汉服饰" class="w-full h-64 object-cover rounded">
+                </div>
+              </div>
+              <div class="md:w-1/2 md:pl-12 order-1 md:order-2 slide-in">
+                <h3 class="text-2xl font-serif font-bold text-primary mb-3">发展与成熟</h3>
+                <h4 class="text-lg text-accent mb-2">秦汉 - 魏晋南北朝</h4>
+                <p class="text-gray-600">秦汉时期，深衣制盛行，袍服成为主流。魏晋南北朝时期，服饰风格趋于洒脱飘逸，宽衣博带成为时尚，体现了当时的玄学思想和文人风骨。</p>
+              </div>
+            </div>
+            
+            <!-- 鼎盛 -->
+            <div class="flex flex-col md:flex-row items-center">
+              <div class="md:w-1/2 md:pr-12 mb-8 md:mb-0 md:text-right slide-in">
+                <h3 class="text-2xl font-serif font-bold text-primary mb-3">鼎盛与繁荣</h3>
+                <h4 class="text-lg text-accent mb-2">隋唐 - 宋代</h4>
+                <p class="text-gray-600">唐代服饰雍容华贵，色彩艳丽，襦裙制达到顶峰。宋代服饰则崇尚简约素雅，褙子流行，体现了理学思想的影响和文人审美情趣。</p>
+              </div>
+              <div class="md:w-1/2 md:pl-12 scale-in">
+                <div class="bg-light p-4 rounded-lg shadow-lg">
+                  <img src="img/tangsong.jpg" alt="唐宋服饰" class="w-full h-64 object-cover rounded">
+                </div>
+              </div>
+            </div>
+            
+            <!-- 定式 -->
+            <div class="flex flex-col md:flex-row items-center">
+              <div class="md:w-1/2 md:pr-12 mb-8 md:mb-0 order-2 md:order-1 scale-in">
+                <div class="bg-light p-4 rounded-lg shadow-lg">
+                  <img src="img/mingzhi.png" alt="明代服饰" class="w-full h-64 object-cover rounded">
+                </div>
+              </div>
+              <div class="md:w-1/2 md:pl-12 order-1 md:order-2 slide-in">
+                <h3 class="text-2xl font-serif font-bold text-primary mb-3">定式与传承</h3>
+                <h4 class="text-lg text-accent mb-2">明代</h4>
+                <p class="text-gray-600">明代汉服集历代之大成，形制完备，款式多样。袍衫、袄裙、褙子等形制规范化，成为汉服的经典样式，对东亚服饰文化产生深远影响。</p>
+              </div>
+            </div>
+            
+            <!-- 复兴 -->
+            <div class="flex flex-col md:flex-row items-center">
+              <div class="md:w-1/2 md:pr-12 mb-8 md:mb-0 md:text-right slide-in">
+                <h3 class="text-2xl font-serif font-bold text-primary mb-3">复兴与传承</h3>
+                <h4 class="text-lg text-accent mb-2">当代</h4>
+                <p class="text-gray-600">21世纪以来，汉服文化逐渐复兴，越来越多的年轻人开始了解、喜爱并穿着汉服，传承中华优秀传统文化，让汉服之美重新绽放光彩。</p>
+              </div>
+              <div class="md:w-1/2 md:pl-12 scale-in">
+                <div class="bg-light p-4 rounded-lg shadow-lg">
+                  <img src="img/now.png" alt="现代汉服" class="w-full h-64 object-cover rounded">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 汉服种类部分 -->
+    <section id="types" class="py-20 bg-gradient-to-b from-light to-secondary/20">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+          <h2 class="text-[clamp(1.8rem,4vw,3rem)] font-serif font-bold text-primary mb-4">汉服的种类</h2>
+          <div class="w-20 h-1 bg-secondary mx-auto"></div>
+          <p class="mt-6 max-w-2xl mx-auto text-lg text-gray-600">汉服形制丰富多样，体现了不同时代的审美特征和穿着场合</p>
+        </div>
+        
+        <!-- 汉服种类卡片 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- 深衣 -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl img-hover">
+            <img src="img/relic1.png" alt="深衣" class="w-full h-60 object-cover">
+            <div class="p-6">
+              <h3 class="text-xl font-serif font-bold text-primary mb-2">深衣</h3>
+              <p class="text-gray-600 mb-4">衣裳相连，被体深邃，是汉服体系中最重要的礼服之一，象征着天道之圆融，地道之方正。</p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-accent"><i class="fa fa-calendar mr-1"></i> 先秦至魏晋</span>
+                <span class="text-sm bg-primary/10 text-primary px-3 py-1 rounded-full">礼服</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 襦裙 -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl img-hover">
+            <img src="img/relic2.png" alt="襦裙" class="w-full h-60 object-cover">
+            <div class="p-6">
+              <h3 class="text-xl font-serif font-bold text-primary mb-2">襦裙</h3>
+              <p class="text-gray-600 mb-4">上身穿短襦，下身着长裙，是汉服中最常见的女装样式，风格秀丽典雅，流行于各个朝代。</p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-accent"><i class="fa fa-calendar mr-1"></i> 战国至明清</span>
+                <span class="text-sm bg-primary/10 text-primary px-3 py-1 rounded-full">常服</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 褙子 -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl img-hover">
+            <img src="img/relic3.png" alt="褙子" class="w-full h-60 object-cover">
+            <div class="p-6">
+              <h3 class="text-xl font-serif font-bold text-primary mb-2">褙子</h3>
+              <p class="text-gray-600 mb-4">直领对襟，两侧开衩，衣长及膝或更长，男女皆可穿着，宋代最为流行。</p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-accent"><i class="fa fa-calendar mr-1"></i> 宋代盛行</span>
+                <span class="text-sm bg-primary/10 text-primary px-3 py-1 rounded-full">常服</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 袄裙 -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl img-hover">
+            <img src="img/relic4.png" alt="袄裙" class="w-full h-60 object-cover">
+            <div class="p-6">
+              <h3 class="text-xl font-serif font-bold text-primary mb-2">袄裙</h3>
+              <p class="text-gray-600 mb-4">上身穿袄，下身着裙，袄为有衬里或夹层的上衣，是明代女子的主要着装样式。</p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-accent"><i class="fa fa-calendar mr-1"></i> 明代</span>
+                <span class="text-sm bg-primary/10 text-primary px-3 py-1 rounded-full">常服</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 圆领袍 -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl img-hover">
+            <img src="img/relic5.png" alt="圆领袍" class="w-full h-60 object-cover">
+            <div class="p-6">
+              <h3 class="text-xl font-serif font-bold text-primary mb-2">圆领袍</h3>
+              <p class="text-gray-600 mb-4">圆领窄袖，袍长及踝，原为男子常服，唐代后成为官员公服，亦为汉服男装代表样式。</p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-accent"><i class="fa fa-calendar mr-1"></i> 隋唐至明清</span>
+                <span class="text-sm bg-primary/10 text-primary px-3 py-1 rounded-full">公服/常服</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 披风 -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl img-hover">
+            <img src="img/relic6.png" alt="披风" class="w-full h-60 object-cover">
+            <div class="p-6">
+              <h3 class="text-xl font-serif font-bold text-primary mb-2">披风</h3>
+              <p class="text-gray-600 mb-4">无袖、对襟、长及膝下，为明代男女皆可穿着的外套，可挡风御寒，亦可作装饰。</p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-accent"><i class="fa fa-calendar mr-1"></i> 明代</span>
+                <span class="text-sm bg-primary/10 text-primary px-3 py-1 rounded-full">外套</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 汉服结构解析 -->
+        <div class="mt-20 bg-white p-8 rounded-xl shadow-lg">
+          <h3 class="text-2xl font-serif font-bold text-primary mb-8 text-center">汉服的基本结构</h3>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div>
+              <img src="img/one.png" alt="汉服结构示意图" class="w-full rounded-lg shadow-md">
+            </div>
+            
+            <div class="space-y-4">
+              <div class="flex items-start">
+                <div class="bg-primary/10 p-2 rounded-full mr-4 mt-1">
+                  <i class="fa fa-check text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg">交领右衽</h4>
+                  <p class="text-gray-600">衣襟交叉，向右掩，是汉服最典型的特征，体现了古人"以右为尊"的思想。</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start">
+                <div class="bg-primary/10 p-2 rounded-full mr-4 mt-1">
+                  <i class="fa fa-check text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg">上衣下裳</h4>
+                  <p class="text-gray-600">上身穿衣，下身穿裳（裙），象征着天地乾坤，体现了古人的宇宙观。</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start">
+                <div class="bg-primary/10 p-2 rounded-full mr-4 mt-1">
+                  <i class="fa fa-check text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg">宽袍大袖</h4>
+                  <p class="text-gray-600">袖子宽大，象征着天道圆融，袖口收窄，称为"祛"，象征着规矩。</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start">
+                <div class="bg-primary/10 p-2 rounded-full mr-4 mt-1">
+                  <i class="fa fa-check text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg">系带隐扣</h4>
+                  <p class="text-gray-600">用系带固定衣物，少用或不用扣子，体现了含蓄内敛的东方美学。</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start">
+                <div class="bg-primary/10 p-2 rounded-full mr-4 mt-1">
+                  <i class="fa fa-check text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg">中缝垂带</h4>
+                  <p class="text-gray-600">衣服背后有一条直缝，贯穿上下，象征着做人要正直；腰系大带，象征着权衡。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 汉服图鉴 -->
+    <section id="gallery" class="py-20 bg-white/50">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+          <h2 class="text-[clamp(1.8rem,4vw,3rem)] font-serif font-bold text-primary mb-4">汉服图鉴</h2>
+          <div class="w-20 h-1 bg-secondary mx-auto"></div>
+          <p class="mt-6 max-w-2xl mx-auto text-lg text-gray-600">欣赏汉服的精美细节和多样风貌</p>
+        </div>
+        
+        <!-- 图片画廊 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="relative overflow-hidden rounded-xl shadow-lg group img-hover">
+            <img src="img/relic1.png" alt="汉服展示" class="w-full h-80 object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end">
+              <div class="p-6 text-white">
+                <h3 class="text-xl font-serif font-bold mb-2">曲裾深衣</h3>
+                <p class="text-sm">秦汉时期的礼服样式，绕襟曲裾，庄重典雅</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="relative overflow-hidden rounded-xl shadow-lg group img-hover">
+            <img src="img/relic2.png" alt="汉服展示" class="w-full h-80 object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end">
+              <div class="p-6 text-white">
+                <h3 class="text-xl font-serif font-bold mb-2">齐胸襦裙</h3>
+                <p class="text-sm">唐代流行款式，裙腰高至胸部，飘逸灵动</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="relative overflow-hidden rounded-xl shadow-lg group img-hover">
+            <img src="img/relic3.png" alt="汉服展示" class="w-full h-80 object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end">
+              <div class="p-6 text-white">
+                <h3 class="text-xl font-serif font-bold mb-2">褙子</h3>
+                <p class="text-sm">宋代经典款式，简约素雅，男女皆宜</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="relative overflow-hidden rounded-xl shadow-lg group img-hover">
+            <img src="img/relic4.png" alt="汉服展示" class="w-full h-80 object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end">
+              <div class="p-6 text-white">
+                <h3 class="text-xl font-serif font-bold mb-2">袄裙</h3>
+                <p class="text-sm">明代女子常服，保暖实用，端庄大方</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="relative overflow-hidden rounded-xl shadow-lg group img-hover">
+            <img src="img/relic5.png" alt="汉服展示" class="w-full h-80 object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end">
+              <div class="p-6 text-white">
+                <h3 class="text-xl font-serif font-bold mb-2">圆领袍</h3>
+                <p class="text-sm">古代男子公服，亦为常服，简洁大气</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="relative overflow-hidden rounded-xl shadow-lg group img-hover">
+            <img src="img/relic6.png" alt="汉服展示" class="w-full h-80 object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end">
+              <div class="p-6 text-white">
+                <h3 class="text-xl font-serif font-bold mb-2">霞帔</h3>
+                <p class="text-sm">古代命妇礼服配饰，华美精致，象征身份</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 汉服细节展示 -->
+        <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow">
+            <img src="img/a1.png" alt="汉服细节" class="w-full h-48 object-cover">
+          </div>
+          <div class="rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow">
+            <img src="img/a2.png" alt="汉服细节" class="w-full h-48 object-cover">
+          </div>
+          <div class="rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow">
+            <img src="img/a3.png" alt="汉服细节" class="w-full h-48 object-cover">
+          </div>
+          <div class="rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow">
+            <img src="img/a4.png" alt="汉服细节" class="w-full h-48 object-cover">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 文化意义部分 -->
+    <section id="culture" class="py-20 bg-gradient-to-b from-secondary/20 to-light">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+          <h2 class="text-[clamp(1.8rem,4vw,3rem)] font-serif font-bold text-primary mb-4">汉服的文化意义</h2>
+          <div class="w-20 h-1 bg-secondary mx-auto"></div>
+          <p class="mt-6 max-w-2xl mx-auto text-lg text-gray-600">汉服不仅是服饰，更是中华文化的重要载体</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- 文化内涵 -->
+          <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+              <i class="fa fa-book text-2xl text-primary"></i>
+            </div>
+            <h3 class="text-xl font-serif font-bold text-primary mb-4">文化内涵</h3>
+            <p class="text-gray-600">汉服承载着丰富的文化内涵，其形制、色彩、纹饰都蕴含着古人的哲学思想、审美观念和礼仪制度，是中华传统文化的重要组成部分。</p>
+          </div>
+          
+          <!-- 民族认同 -->
+          <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+              <i class="fa fa-users text-2xl text-primary"></i>
+            </div>
+            <h3 class="text-xl font-serif font-bold text-primary mb-4">民族认同</h3>
+            <p class="text-gray-600">汉服作为汉族的传统服饰，是民族文化身份的重要标志。汉服的复兴有助于增强民族认同感和文化自信心，传承和弘扬中华优秀传统文化。</p>
+          </div>
+          
+          <!-- 礼仪教化 -->
+          <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+              <i class="fa fa-university text-2xl text-primary"></i>
+            </div>
+            <h3 class="text-xl font-serif font-bold text-primary mb-4">礼仪教化</h3>
+            <p class="text-gray-600">汉服与中华礼仪密不可分，穿着汉服行传统礼仪，有助于传承中华礼仪文化，培养人们的道德修养和文化素养，促进社会文明进步。</p>
+          </div>
+        </div>
+        
+        <!-- 现代传承 -->
+        <div class="mt-16 bg-white p-8 rounded-xl shadow-lg">
+          <h3 class="text-2xl font-serif font-bold text-primary mb-8 text-center">汉服的现代传承与创新</h3>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div class="space-y-6">
+              <p class="text-gray-600">在当代社会，汉服文化正以新的形式得到传承和发展。越来越多的年轻人加入到汉服复兴的行列中，通过汉服活动、社交媒体分享、文化展演等方式，让汉服走进日常生活。</p>
+              
+              <p class="text-gray-600">同时，现代设计师也在传统汉服的基础上进行创新，将汉服元素与现代时尚相结合，推出既保留传统韵味又符合现代审美的新式汉服，使汉服在当代焕发新的生机。</p>
+              
+              <div class="flex flex-wrap gap-4 pt-4">
+                <span class="bg-primary/10 text-primary px-4 py-2 rounded-full text-sm">汉服节</span>
+                <span class="bg-primary/10 text-primary px-4 py-2 rounded-full text-sm">传统文化活动</span>
+                <span class="bg-primary/10 text-primary px-4 py-2 rounded-full text-sm">汉服婚礼</span>
+                <span class="bg-primary/10 text-primary px-4 py-2 rounded-full text-sm">汉服摄影</span>
+                <span class="bg-primary/10 text-primary px-4 py-2 rounded-full text-sm">汉服设计</span>
+              </div>
+            </div>
+            
+            <div>
+              <img src="img/all.jpg" alt="现代汉服活动" class="w-full rounded-lg shadow-md">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+          <div>
+            <h3 class="text-2xl font-serif font-bold mb-4">华夏霓裳</h3>
+            <p class="text-gray-400 mb-4">传承汉服文化，弘扬中华美学</p>
+            <div class="flex space-x-4">
+              <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-weibo text-xl"></i></a>
+              <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-wechat text-xl"></i></a>
+              <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-instagram text-xl"></i></a>
+              <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-youtube-play text-xl"></i></a>
+            </div>
+          </div>
+          
+          <div>
+            <h4 class="text-lg font-bold mb-4">快速链接</h4>
+            <ul class="space-y-2">
+              <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">首页</a></li>
+              <li><a href="#history" class="text-gray-400 hover:text-white transition-colors">历史发展</a></li>
+              <li><a href="#types" class="text-gray-400 hover:text-white transition-colors">汉服种类</a></li>
+              <li><a href="#gallery" class="text-gray-400 hover:text-white transition-colors">汉服图鉴</a></li>
+              <li><a href="#culture" class="text-gray-400 hover:text-white transition-colors">文化意义</a></li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4 class="text-lg font-bold mb-4">联系我们</h4>
+            <ul class="space-y-2">
+              <li class="flex items-start">
+                <i class="fa fa-envelope-o mt-1 mr-3 text-gray-400"></i>
+                <span class="text-gray-400">contact@huaxianishang.com</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fa fa-phone mt-1 mr-3 text-gray-400"></i>
+                <span class="text-gray-400">+86 123 4567 8910</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fa fa-map-marker mt-1 mr-3 text-gray-400"></i>
+                <span class="text-gray-400">北京市朝阳区汉服文化中心</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="border-t border-gray-700 pt-8 text-center text-gray-400">
+          <p>&copy; 2023 华夏霓裳 - 汉服文化网. 保留所有权利.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-primary/90">
+      <i class="fa fa-arrow-up"></i>
+    </button>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // 导航栏滚动效果
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('back-to-top');
+    
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 100) {
+        navbar.classList.add('nav-scrolled');
+        backToTop.classList.remove('opacity-0', 'invisible');
+        backToTop.classList.add('opacity-100', 'visible');
+      } else {
+        navbar.classList.remove('nav-scrolled');
+        backToTop.classList.add('opacity-0', 'invisible');
+        backToTop.classList.remove('opacity-100', 'visible');
+      }
+    });
+    
+    // 移动端菜单切换
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    menuBtn.addEventListener('click', function() {
+      mobileMenu.classList.toggle('hidden');
+      const icon = menuBtn.querySelector('i');
+      if (mobileMenu.classList.contains('hidden')) {
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      } else {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-times');
+      }
+    });
+    
+    // 返回顶部功能
+    backToTop.addEventListener('click', function() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    // 滚动动画
+    const animateOnScroll = function() {
+      const elements = document.querySelectorAll('.slide-in, .scale-in, .fade-in');
+      
+      elements.forEach(element => {
+        const elementPosition = element.getBoundingClientRect().top;
+        const screenPosition = window.innerHeight / 1.2;
+        
+        if (elementPosition < screenPosition) {
+          element.style.opacity = '1';
+          element.style.transform = 'translate(0)';
+        }
+      });
+    };
+    
+    // 初始设置
+    document.addEventListener('DOMContentLoaded', function() {
+      // 设置初始动画状态
+      const elements = document.querySelectorAll('.slide-in, .scale-in, .fade-in');
+      elements.forEach(element => {
+        if (element.classList.contains('slide-in')) {
+          element.style.opacity = '0';
+          element.style.transform = 'translateX(-30px)';
+        } else if (element.classList.contains('scale-in')) {
+          element.style.opacity = '0';
+          element.style.transform = 'scale(0.9)';
+        } else if (element.classList.contains('fade-in')) {
+          element.style.opacity = '0';
+          element.style.transform = 'translateY(20px)';
+        }
+        element.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+      });
+      
+      // 执行初始动画
+      animateOnScroll();
+    });
+    
+    // 滚动时执行动画
+    window.addEventListener('scroll', animateOnScroll);
+  </script>
+</body>
+</html>
