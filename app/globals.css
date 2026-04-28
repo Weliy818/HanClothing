@@ -52,6 +52,38 @@ body {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+  .gradient-border {
+    position: relative;
+    border-radius: 0.75rem;
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: 0.875rem;
+    background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+    background-size: 200% 200%;
+    animation: gradient 3s ease infinite;
+  }
+  @keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .animate-carousel > div {
+    animation: carousel 16s infinite ease-in-out;
+    opacity: 0;
+    transform: scale(1);
+  }
+  @keyframes carousel {
+    0% { opacity: 0; transform: scale(1); }
+    5% { opacity: 1; transform: scale(1); }
+    45% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0; transform: scale(1.2); }
+    95% { opacity: 0; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1); }
+  }
 }
 
 /* 基础动画定义 */
